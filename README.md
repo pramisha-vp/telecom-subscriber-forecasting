@@ -1,107 +1,145 @@
-# Telecom Subscriber Forecasting – India and Kerala
+# Telecom Subscriber Analysis and Forecasting Using Time Series Models
 
-## Project Overview
+## 1. Project Overview
 
-This project focuses on comparative time series analysis and forecasting of monthly telecom subscribers across India and Kerala.
+This project presents a comparative time series analysis of monthly telecom subscriber trends across India and Kerala.
 
-Three forecasting approaches — **ARIMA, Holt's Linear Trend, and Exponential Smoothing (ETS)** — were evaluated to identify suitable models for different telecom operators.
+The study focuses on four major telecom operators — Airtel, BSNL, Jio, and Vodafone Idea (VI). Historical subscriber data is analysed using statistical forecasting techniques to understand operator-wise trends and generate future subscriber estimates.
 
-The analysis examines subscriber trends for Airtel, BSNL, Jio, and Vodafone Idea (VI), generating monthly forecasts for 2025.
+Three time series forecasting models are compared:
 
-## Objectives
+- ARIMA (AutoRegressive Integrated Moving Average)
+- Holt's Linear Trend Method
+- ETS (Error, Trend and Seasonality)
 
-- Analyse monthly telecom subscriber trends across India and Kerala.
-- Compare ARIMA, Holt, and ETS forecasting models.
-- Evaluate model performance using statistical accuracy measures.
-- Examine residuals using the Ljung-Box test.
+The analysis is implemented using R.
+
+## 2. Project Objectives
+
+- Examine monthly subscriber trends across India and Kerala.
+- Compare the forecasting performance of ARIMA, Holt, and ETS models.
+- Evaluate models using RMSE, MAE, and MAPE.
+- Perform residual diagnostics using the Ljung-Box test.
 - Identify suitable forecasting models for each operator and region.
-- Generate 12-month subscriber forecasts for 2025.
+- Generate monthly subscriber forecasts for 2025.
 
-## Dataset Description
+## 3. Dataset Description
 
-The analysis uses monthly telecom subscriber data for four operators:
+The study uses monthly telecom subscriber datasets covering:
 
-- Airtel
-- BSNL
-- Jio
-- Vodafone Idea (VI)
+| Geographic Region | Telecom Operators |
+|---|---|
+| India | Airtel, BSNL, Jio, VI |
+| Kerala | Airtel, BSNL, Jio, VI |
 
-The datasets cover two geographical levels:
+**Dataset variables include:**
+- Year
+- Month
+- Operator-wise subscriber counts
 
-- India
-- Kerala
+The original datasets are not included in this repository.
 
-The data includes year, month, and operator-wise subscriber counts.
+## 4. Tools and Technologies
 
-*Note: The original datasets are not included in this repository.*
+| Category | Tools |
+|---|---|
+| Programming Language | R |
+| Time Series Models | ARIMA, Holt, ETS |
+| Data Analysis | R |
+| Accuracy Evaluation | RMSE, MAE, MAPE |
+| Residual Diagnostics | Ljung-Box Test |
+| Visualisation | Time Series and Forecast Plots |
 
-## Tools and Technologies
+## 5. Methodology
 
-- **Programming Language:** R
-- **Time Series Modelling:** ARIMA, Holt, ETS
-- **Data Analysis:** Data preparation and exploratory analysis
-- **Model Evaluation:** RMSE, MAE, MAPE
-- **Residual Diagnostics:** Ljung-Box Test
-- **Visualisation:** Time series and forecast plots
+The analysis follows these stages:
 
-## Methodology
+1. Data preparation and organisation.
+2. Construction of monthly time series.
+3. Training and testing data separation.
+4. Model fitting using ARIMA, Holt, and ETS.
+5. Forecast accuracy comparison.
+6. Residual diagnostic evaluation.
+7. Selection of forecasting models.
+8. Generation of 12-month forecasts for 2025.
 
-The project follows these major steps:
+The final 12 months of historical observations were used as the validation period.
 
-1. Data preparation and monthly time series construction.
-2. Handling initial zero observations in operator series.
-3. Splitting the data into training and testing sets, using the final 12 months for validation.
-4. Fitting ARIMA, Holt, and ETS models.
-5. Evaluating forecast accuracy using RMSE, MAE, and MAPE.
-6. Performing residual diagnostics using the Ljung-Box test.
-7. Selecting models based on forecast accuracy and residual diagnostic results.
-8. Refitting selected models using the available observations and generating 12-month forecasts for 2025.
+## 6. Model Performance Comparison
 
-## Model Evaluation and Results
+The following table presents the selected models and their validation accuracy.
 
-The following models were selected based on the evaluation results:
+| Region | Operator | Selected Model | RMSE | MAE | MAPE (%) |
+|---|---|---|---:|---:|---:|
+| India | Airtel | Holt | 6,657,435.71 | 4,667,438.42 | 1.21 |
+| India | BSNL | ETS | 3,271,169.04 | 2,803,281.12 | 3.11 |
+| India | Jio | ETS | 19,114,835.57 | 13,683,321.99 | 2.94 |
+| India | VI | ETS | 3,384,149.19 | 2,595,023.78 | 1.23 |
+| Kerala | Airtel | ARIMA | 161,352.97 | 108,519.44 | 1.24 |
+| Kerala | BSNL | Holt | 218,718.48 | 176,314.70 | 2.02 |
+| Kerala | Jio | ETS | 188,298.86 | 169,263.11 | 1.56 |
+| Kerala | VI | Holt | 314,185.42 | 291,158.31 | 2.19 |
 
-| Region | Operator | Selected Model | RMSE | MAPE (%) |
-|---|---|---|---:|---:|
-| India | Airtel | Holt | 6,657,435.71 | 1.21 |
-| India | BSNL | ETS | 3,271,169.04 | 3.11 |
-| India | Jio | ETS | 19,114,835.57 | 2.94 |
-| India | VI | ETS | 3,384,149.19 | 1.23 |
-| Kerala | Airtel | ARIMA | 161,352.97 | 1.24 |
-| Kerala | BSNL | Holt | 218,718.48 | 2.02 |
-| Kerala | Jio | ETS | 188,298.86 | 1.56 |
-| Kerala | VI | Holt | 314,185.42 | 2.19 |
+## 7. Selected Forecasting Models
 
-All selected models recorded Ljung-Box p-values greater than 0.05 under the diagnostic settings used in this analysis.
+| Region | Airtel | BSNL | Jio | VI |
+|---|---|---|---|---|
+| India | Holt | ETS | ETS | ETS |
+| Kerala | ARIMA | Holt | ETS | Holt |
 
-## Forecasting Results
+## 8. Forecast Results – 2025
 
-The selected models were used to generate monthly subscriber forecasts for January to December 2025.
+The selected models were used to generate monthly subscriber forecasts from January to December 2025.
 
-The forecasts provide insights into the expected subscriber trends of different telecom operators across India and Kerala.
+### India – Forecast Summary
 
-## Key Observations
+| Operator | January 2025 | December 2025 |
+|---|---:|---:|
+| Airtel | 386,306,058 | 397,296,062 |
+| BSNL | 91,632,438 | 91,045,717 |
+| Jio | 465,886,019 | 471,698,851 |
+| VI | 206,559,689 | 199,383,070 |
 
-- Different forecasting models performed better for different operators and regions.
+### Kerala – Forecast Summary
+
+| Operator | January 2025 | December 2025 |
+|---|---:|---:|
+| Airtel | 8,919,501 | 9,232,524 |
+| BSNL | 8,695,300 | 8,313,190 |
+| Jio | 10,725,566 | 10,813,577 |
+| VI | 12,947,736 | 12,084,284 |
+
+*Note: These values represent model-generated forecasts, not actual observed subscriber counts.*
+
+## 9. Key Observations
+
+- Different forecasting techniques were selected for different operators and regions.
 - ETS was selected for several operator-region combinations.
-- Holt's method was selected for India Airtel, Kerala BSNL, and Kerala VI.
-- ARIMA was selected for Kerala Airtel.
-- Model selection considered both forecast accuracy and residual diagnostics.
+- Airtel showed an increasing forecast trend in both India and Kerala.
+- BSNL showed a gradual declining forecast trend in both regions.
+- Jio showed a gradual increase in forecast subscriber counts.
+- VI showed a declining forecast trend in both regions.
 
-## Project Outcomes
+## 10. Project Outcomes
 
-This project demonstrates the application of statistical time series techniques to real-world telecom subscriber data. It highlights the importance of comparing multiple forecasting methods and examining residual behaviour before selecting a forecasting model.
+This study demonstrates how statistical time series models can be applied to real-world telecommunications data.
 
-## Future Scope
+The comparison of multiple forecasting methods provides insights into operator-wise subscriber trends and highlights the importance of model evaluation in time series forecasting.
 
-- Explore additional time series forecasting approaches.
-- Compare forecasts with actual subscriber data for 2025.
-- Investigate structural changes and long-term subscriber trends.
-- Extend the analysis to additional geographical regions and telecom operators.
+## 11. Future Scope
+
+- Compare forecast values with actual subscriber data for 2025.
+- Explore additional statistical and machine learning forecasting methods.
+- Extend the analysis to more regions and telecom operators.
+- Investigate long-term subscriber trends and structural changes.
 
 ---
 
-**Project Domain:** Statistical Analysis | Time Series Forecasting | Telecommunications
+**Project Domain:** Statistics | Time Series Analysis | Forecasting
 
-**Developed using R**
+**Programming Language:** R
+
+**Models:** ARIMA | Holt | ETS
+
+
 
